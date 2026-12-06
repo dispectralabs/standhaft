@@ -46,7 +46,7 @@ cannot derive the signing key, even from exposed material.
 ## Run tests
 
 ```bash
-forge test            # 122 tests: unit + e2e + fuzz + invariants + audit suites
+forge test            # 124 tests: unit + e2e + fuzz + invariants + audit suites
 forge test --match-test test_real_rust_signature_verifies_onchain -vv
                       # cross-language: Rust-signed → Solidity-verified
 cargo test --manifest-path crypto/Cargo.toml   # 6 tests: FIPS 204 semantics
@@ -65,6 +65,22 @@ cargo run --manifest-path crypto/Cargo.toml -- \
 ```bash
 forge script script/Deploy.s.sol --broadcast --rpc-url $RPC
 ```
+
+## Live on Sepolia
+
+A real transfer settled by an ML-DSA-44 signature, verified fully on-chain:
+0.001 ETH moved from the vault `0xA01c0Bd00214B534104D4388eD20ee481F142968` by a PQ signature alone.
+
+- tx: <https://sepolia.etherscan.io/tx/0x5718f7512f494c6fb694a6be0869ce2fc7920b4a54c551aa28ec4b480584ea98>
+
+All four contracts verified on Etherscan:
+
+| Contract | Address |
+|---|---|
+| MLDSAVerifier (NIST FIPS 204 core, ACVP-tested, by Skale Networks) | [`0x14f178C3d669ffF5AEA04Bf28dc5D359B65c4339`](https://sepolia.etherscan.io/address/0x14f178C3d669ffF5AEA04Bf28dc5D359B65c4339) |
+| MldsaVerifier (adapter) | [`0x1333d06d7614BEB31cFfEadBEA1E23749eE27FD9`](https://sepolia.etherscan.io/address/0x1333d06d7614BEB31cFfEadBEA1E23749eE27FD9) |
+| VaultFactory (CREATE2) | [`0x6036985fD01602D7DdD411964dc0d962781700dd`](https://sepolia.etherscan.io/address/0x6036985fD01602D7DdD411964dc0d962781700dd) |
+| Vault | [`0xA01c0Bd00214B534104D4388eD20ee481F142968`](https://sepolia.etherscan.io/address/0xA01c0Bd00214B534104D4388eD20ee481F142968) |
 
 ## Docs
 
